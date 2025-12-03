@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro Operacional Fechamento Folha 2025 - Interativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* ================================================= */
+        /* == ESTILOS GERAIS E LAYOUT                     == */
+        /* ================================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Calibri', Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Abas */
+        .tabs {
+            display: flex;
+            background-color: #1a5490;
+            border-bottom: 3px solid #2e75b5;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background-color: #1a5490;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button:hover {
+            background-color: #2e75b5;
+        }
+
+        .tab-button.active {
+            background-color: #2e75b5;
+            border-bottom: 4px solid #fff;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a5490;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Botões de Ação */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-print {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-export {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-export:hover {
+            background-color: #138496;
+        }
+        
+        .btn-add-risk { /* Novo estilo para botão Adicionar Risco */
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-add-risk:hover {
+            background-color: #218838;
+        }
+
+        /* Estrutura Etapas */
+        .etapa {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .etapa-titulo {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #1a5490;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icone {
+            font-size: 18px;
+        }
+
+        .objetivo {
+            background-color: #e8f1f8;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #1a5490;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .objetivo strong {
+            color: #1a5490;
+        }
+
+        /* Card de Relatórios (Aba Documento) */
+        .relatorio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .relatorio-card {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-left: 4px solid #2e75b5;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .relatorio-card strong {
+            color: #1a5490;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .relatorio-card p {
+            margin: 3px 0;
+            font-size: 11px;
+            color: #555;
+        }
+        
+        /* ================================================= */
+        /* == ESTILOS TABELAS (Geral)                     == */
+        /* ================================================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            min-width: 850px;
+        }
+
+        th {
+            background-color: #2e75b5;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #1a5490;
+        }
+
+        td {
+            padding: 10px 8px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        tr:hover {
+            background-color: #e8f1f8;
+        }
+
+        .responsavel {
+            color: #d9534f;
+            font-weight: bold;
+        }
+
+        .prazo {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #856404;
+            white-space: nowrap;
+        }
+
+        .sistema {
+            color: #1a5490;
+            font-style: italic;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .icon-edit {
+            color: #ffc107;
+        }
+
+        .icon-delete {
+            color: #dc3545;
+        }
+
+        .btn-add-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-row:hover {
+            background-color: #138496;
+        }
+        
+        /* ================================================= */
+        /* == ESTILOS MODAL (Geral)                       == */
+        /* ================================================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+        }
+        
+        #modalCompliance .modal-content {
+            max-width: 750px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a5490;
+        }
+
+        .modal-header h2 {
+            color: #1a5490;
+            margin: 0;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #218838;
+        }
+
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+        
+        /* ================================================= */
+        /* == ESTILOS ESPECÍFICOS COMPLIANCE              == */
+        /* ================================================= */
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a5490;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2e75b5;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+        
+        /* Estilos dos Cards de Indicadores */
+        .card-indicators-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Para garantir elegância em telas menores */
+        }
+
+        .card-indicators, .card-policies {
+            flex: 1;
+            min-width: 300px; /* Garante que os cards não fiquem muito estreitos */
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f8f8f8;
+            border: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .card-indicators, .card-policies {
+                flex: 1 1 100%; /* Ocupa a largura total em telas pequenas */
+                min-width: unset;
+            }
+        }
+
+        .indicator-grid {
+            display: flex;
+            gap: 15px;
+        }
+
+        .indicator-card {
+            flex: 1;
+            background-color: #e8f1f8;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            border-left: 3px solid #1a5490;
+        }
+
+        .indicator-card h4 {
+            font-size: 12px;
+            color: #1a5490;
+            margin: 0 0 5px 0;
+        }
+
+        .indicator-card p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+            margin: 0;
+        }
+
+        .policies-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .policies-list li {
+            padding: 5px 0;
+            border-bottom: 1px dotted #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .policies-list li strong {
+            color: #333;
+        }
+
+        .version-badge {
+            background-color: #17a2b8;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .separator {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 25px 0;
+        }
+
+        .import-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 2px dashed #2e75b5;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            background-color: #f9f9f9;
+        }
+
+        .file-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            background-color: white;
+        }
+
+        .import-note {
+            font-size: 11px;
+            color: #6c757d;
+            margin: 0;
+            flex-shrink: 0;
+            max-width: 40%;
+        }
+        
+        @media (max-width: 900px) {
+            .import-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .import-note {
+                max-width: 100%;
+                margin-top: 10px;
+            }
+        }
+
+        /* Ajustes da Tabela de Compliance */
+        #compliance-table {
+            min-width: 900px;
+        }
+
+        #compliance-table th:nth-child(1) { width: 25%; } /* Risco */
+        #compliance-table th:nth-child(2) { width: 10%; text-align: center; } /* Probabilidade */
+        #compliance-table th:nth-child(3) { width: 10%; text-align: center; } /* Impacto */
+        #compliance-table th:nth-child(4) { width: 30%; } /* Mitigação */
+        #compliance-table th:nth-child(5) { width: 12%; } /* Evidência */
+        #compliance-table th:nth-child(6) { width: 8%; text-align: center; } /* Status */
+        #compliance-table th:nth-child(7) { width: 5%; text-align: center; } /* Ações */
+        
+        #compliance-table td:nth-child(2),
+        #compliance-table td:nth-child(3),
+        #compliance-table td:nth-child(6),
+        #compliance-table td:nth-child(7) {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            min-width: 60px;
+            white-space: nowrap; 
+        }
+
+        /* BADGES DE PROBABILIDADE/IMPACTO */
+        .status-badge.high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-badge.medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-badge.low {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* BADGES DE STATUS (PRIORIDADE) */
+        .status-badge.critical {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .status-badge.attention {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .status-badge.ok {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        /* Estilos da Aba Avaliação */
+        .questao-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+
+        .questao-titulo {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1a5490;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .questao-numero {
+            background-color: #2e75b5;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .opcoes-radio, .opcoes-checkbox {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .opcao-label, .opcao-checkbox {
+            background-color: #f5f5f5;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .opcao-label:hover, .opcao-checkbox:hover {
+            background-color: #e8f1f8;
+        }
+
+        .opcao-label input[type="radio"]:checked + span,
+        .opcao-checkbox input[type="checkbox"]:checked + span {
+            font-weight: bold;
+            color: #1a5490;
+        }
+        
+        .opcao-label input, .opcao-checkbox input {
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        .badge-multiplo {
+            background-color: #ffc107;
+            color: #333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: normal;
+        }
+
+        .campo-outros {
+            margin-top: 10px;
+        }
+
+        .campo-outros input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .reflexao-box {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+        }
+
+        .reflexao-label {
+            display: block;
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .reflexao-box textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .historico-avaliacoes {
+            margin-top: 40px;
+        }
+
+        .avaliacao-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            background-color: #fff;
+        }
+
+        .avaliacao-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .avaliacao-data {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: bold;
+        }
+
+        .avaliacao-nota {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .nota-excelente { background-color: #d4edda; color: #155724; }
+        .nota-bom { background-color: #fff3cd; color: #856404; }
+        .nota-regular { background-color: #d1ecf1; color: #0c5460; }
+        .nota-ruim { background-color: #f8d7da; color: #721c24; }
+        .nota-caotico { background-color: #343a40; color: white; }
+
+        .btn-delete-avaliacao {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+        }
+
+        .avaliacao-item {
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .avaliacao-item strong {
+            color: #1a5490;
+        }
+
+        .avaliacao-item p {
+            margin: 0;
+            padding-left: 10px;
+            color: #555;
+            white-space: pre-wrap; /* Mantém a formatação para exportação */
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        /* Estilos da Aba Checklist */
+        .resumo-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-total { background-color: #e9ecef; border-left: 5px solid #6c757d; }
+        .stat-completed { background-color: #d4edda; border-left: 5px solid #28a745; }
+        .stat-pending { background-color: #fff3cd; border-left: 5px solid #ffc107; }
+        .stat-overdue { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .checklist-etapa {
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .checklist-header {
+            background-color: #2e75b5;
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: white;
+            font-size: 12px;
+            flex-wrap: wrap; /* Para telas menores */
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item.completed {
+            background-color: #f8fff9;
+        }
+
+        .checkbox-wrapper {
+            flex-shrink: 0;
+            width: 30px;
+        }
+
+        .item-name {
+            flex-grow: 1;
+            padding-right: 10px;
+            min-width: 150px;
+        }
+
+        .item-resp {
+            font-size: 10px;
+            color: #6c757d;
+            display: block;
+        }
+
+        .prazo-info {
+            width: 120px;
+            text-align: right;
+            font-weight: bold;
+            color: #1a5490;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .data-input {
+            width: 120px;
+            margin-left: 15px;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 11px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .dias-column {
+            width: 80px;
+            margin-left: 15px;
+            text-align: center;
+            font-weight: bold;
+            padding: 4px 0;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .dias-green { background-color: #d4edda; color: #155724; }
+        .dias-yellow { background-color: #fff3cd; color: #856404; }
+        .dias-red { background-color: #f8d7da; color: #721c24; }
+
+        .checklist-item.completed.warning {
+            background-color: #fffaf0;
+        }
+
+        .checklist-item.completed.delayed {
+            background-color: #fff6f6;
+        }
+
+        .observacao {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-left: 4px solid #1a5490;
+            background-color: #f9f9f9;
+            font-size: 12px;
+        }
+
+        .observacao ul {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+            margin-top: 5px;
+        }
+        
+        .observacao li {
+            margin-bottom: 3px;
+        }
+        
+        /* Fim dos Estilos */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="abrirAba(event, 'documento')">📋 Documento</button>
+            <button class="tab-button" onclick="abrirAba(event, 'checklist')">✅ CheckList</button>
+            <button class="tab-button" onclick="abrirAba(event, 'avaliacao')">📊 Avaliação</button>
+            <button class="tab-button" onclick="abrirAba(event, 'compliance')">📄 Compliance - Folha de Pagamento</button>
+        </div>
+
+        <div id="documento" class="tab-content active">
+            <div class="header">
+                <div class="title">📋 ROTEIRO OPERACIONAL ATUALIZADO</div>
+                <div class="title">FECHAMENTO DE FOLHA DE PAGAMENTO</div>
+                <div class="subtitle">Modelo atualizado para 2025 - Sistema Folha / eSocial / DCTFWeb / GRFGTS Digital</div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-print" onclick="window.print()">
+                    🖨️ Imprimir
+                </button>
+                <button class="btn btn-export" onclick="exportarPDF()">
+                    📄 Exportar PDF
+                </button>
+            </div>
+            
+            <div class="etapa">
+                <div class="etapa-titulo">
+                    <span class="icone">📁</span>
+                    ETAPA 1: PRÉ-FOLHA - ORGANIZAÇÃO E COLETA DE DADOS
+                </div>
+                <div class="objetivo">
+                    <strong>🎯 Objetivo:</strong> Garantir que todos os dados necessários estejam corretos antes do cálculo da folha.
+                </div>
+                <div class="table-wrapper">
+                    <table id="tabela-etapa1">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Atividade</th>
+                                <th style="width: 15%;">👤 Responsável</th>
+                                <th style="width: 10%;">📅 Prazo</th>
+                                <th style="width: 30%;">Descrição</th>
+                                <th style="width: 18%;">💻 Sistema/Menu</th>
+                                <th style="width: 7%;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="abrirModalAdicionar('etapa1')">
+                    ➕ Adicionar linha
+                </button>
+            </div>
+            
+            <div class="etapa">
+                <div class="etapa-titulo">
+                    <span class="icone">⚙️</span>
+                    ETAPA 2: PROCESSAMENTO - CÁLCULO DA FOLHA
+                </div>
+                <div class="objetivo">
+                    <strong>🎯 Objetivo:</strong> Processar corretamente todas as informações, validando rubricas e encargos.
+                </div>
+                <div class="table-wrapper">
+                    <table id="tabela-etapa2">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Atividade</th>
+                                <th style="width: 15%;">👤 Responsável</th>
+                                <th style="width: 10%;">📅 Prazo</th>
+                                <th style="width: 30%;">Descrição</th>
+                                <th style="width: 18%;">💻 Sistema/Menu</th>
+                                <th style="width: 7%;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="abrirModalAdicionar('etapa2')">
+                    ➕ Adicionar linha
+                </button>
+            </div>
+            
+            <div class="etapa">
+                <div class="etapa-titulo">
+                    <span class="icone">💰</span>
+                    ETAPA 3: ENCARGOS E OBRIGAÇÕES ACESSÓRIAS
+                </div>
+                <div class="objetivo">
+                    <strong>🎯 Objetivo:</strong> Gerar corretamente guias e arquivos de recolhimento (INSS, FGTS, IRRF) e transmitir ao eSocial.
+                </div>
+                <div class="table-wrapper">
+                    <table id="tabela-etapa3">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Atividade</th>
+                                <th style="width: 15%;">👤 Responsável</th>
+                                <th style="width: 10%;">📅 Prazo</th>
+                                <th style="width: 30%;">Descrição</th>
+                                <th style="width: 18%;">💻 Sistema/Menu</th>
+                                <th style="width: 7%;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="abrirModalAdicionar('etapa3')">
+                    ➕ Adicionar linha
+                </button>
+            </div>
+            
+            <div class="etapa">
+                <div class="etapa-titulo">
+                    <span class="icone">✉️</span>
+                    ETAPA 4: PÓS-FOLHA - PAGAMENTOS E ARQUIVAMENTO
+                </div>
+                <div class="objetivo">
+                    <strong>🎯 Objetivo:</strong> Garantir que todos os valores sejam pagos corretamente e documentados.
+                </div>
+                <div class="table-wrapper">
+                    <table id="tabela-etapa4">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Atividade</th>
+                                <th style="width: 15%;">👤 Responsável</th>
+                                <th style="width: 10%;">📅 Prazo</th>
+                                <th style="width: 30%;">Descrição</th>
+                                <th style="width: 18%;">💻 Sistema/Menu</th>
+                                <th style="width: 7%;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="abrirModalAdicionar('etapa4')">
+                    ➕ Adicionar linha
+                </button>
+            </div>
+            
+            <div class="etapa">
+                <div class="etapa-titulo">
+                    <span class="icone">📊</span>
+                    ETAPA 5: RELATÓRIOS DE CONFERÊNCIA ESSENCIAIS
+                </div>
+                <div class="objetivo">
+                    <strong>🎯 Objetivo:</strong> Use esses relatórios no Sistema Folha para validar a folha antes de liberar pagamentos.
+                </div>
+                <div class="relatorio-grid">
+                    <div class="relatorio-card">
+                        <strong>📄 Folha Analítica</strong>
+                        <p><strong>Menu:</strong> Relatórios → Folha Analítica</p>
+                        <p><strong>Utilidade:</strong> Conferir todos os eventos por colaborador</p>
+                    </div>
+                    <div class="relatorio-card">
+                        <strong>📊 Comparativo de Folhas</strong>
+                        <p><strong>Menu:</strong> Relatórios → Comparativo</p>
+                        <p><strong>Utilidade:</strong> Revisar variações (entradas/saídas) entre meses</p>
+                    </div>
+                    <div class="relatorio-card">
+                        <strong>📃 Resumo de Proventos e Descontos</strong>
+                        <p><strong>Menu:</strong> Relatórios → Resumo</p>
+                        <p><strong>Utilidade:</strong> Conferir valores totais por tipo de evento (rubrica)</p>
+                    </div>
+                    <div class="relatorio-card">
+                        <strong>🌐 Conferência eSocial (S-5003/S-5001)</strong>
+                        <p><strong>Menu:</strong> eSocial → Eventos Periódicos</p>
+                        <p><strong>Utilidade:</strong> Bater valores de INSS/FGTS/IRRF com o sistema de Folha</p>
+                    </div>
+                </div>
+
+                <div class="observacao">
+                    <strong>📝 Observação:</strong> Este roteiro deve ser utilizado como base para consultas rápidas e auditorias de conformidade. Recomenda-se imprimir uma cópia para o mural do setor de RH/DP e disponibilizá-lo digitalmente no portal interno da empresa.
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Documento gerado em conformidade com as normas técnicas</p>
+                <p>Sistema Folha - Versão 2025</p>
+                <p>EO Soluções & Criações</p>
+            </div>
+        </div>
+
+        <div id="checklist" class="tab-content">
+            <div class="header">
+                <div class="title">✅ CHECKLIST DE EXECUÇÃO</div>
+                <div class="subtitle">Acompanhamento do fechamento de folha de pagamento 2025</div>
+            </div>
+
+            <div class="resumo-stats" id="stats">
+                <div class="stat-card stat-total">
+                    <div class="stat-number" id="stat-total">0</div>
+                    <div class="stat-label">Total de Tarefas</div>
+                </div>
+                <div class="stat-card stat-completed">
+                    <div class="stat-number" id="stat-completed">0</div>
+                    <div class="stat-label">Concluídas ✓</div>
+                </div>
+                <div class="stat-card stat-pending">
+                    <div class="stat-number" id="stat-pending">0</div>
+                    <div class="stat-label">Pendentes ⏳</div>
+                </div>
+                <div class="stat-card stat-overdue">
+                    <div class="stat-number" id="stat-overdue">0</div>
+                    <div class="stat-label">Atrasadas ⚠️</div>
+                </div>
+            </div>
+
+            <div class="checklist-container" id="checklistContainer"></div>
+
+            <div class="observacao">
+                <strong>ℹ️ LEGENDA:</strong>
+                <ul>
+                    <li><span style="color: #28a745;">🟢 VERDE</span> - Concluído dentro do prazo</li>
+                    <li><span style="color: #ffc107;">🟡 AMARELO</span> - Concluído com até 2 dias de atraso</li>
+                    <li><span style="color: #dc3545;">🔴 VERMELHO</span> - Atrasado ou não concluído</li>
+                </ul>
+            </div>
+
+            <div class="footer">
+                <p>Documento gerado em conformidade com as normas técnicas</p>
+                <p>Sistema Folha - Versão 2025</p>
+                <p>EO Soluções & Criações</p>
+            </div>
+        </div>
+
+        <div id="avaliacao" class="tab-content">
+            <div class="header">
+                <div class="title">📊 AVALIAÇÃO DE PERFORMANCE</div>
+                <div class="subtitle">Diagnóstico do Fechamento da Folha – Avaliação Mensal</div>
+            </div>
+
+            <form id="formAvaliacao" onsubmit="salvarAvaliacao(event)">
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">1</span> Como você avaliaria o fechamento da folha deste mês?
+                    </div>
+                    <div class="opcoes-radio">
+                        <label class="opcao-label">
+                            <input type="radio" name="q1" value="Excelente" required>
+                            <span>😊 Excelente</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q1" value="Bom">
+                            <span>👍 Bom</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q1" value="Regular">
+                            <span>😐 Regular</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q1" value="Ruim">
+                            <span>😟 Ruim</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q1" value="Caótico">
+                            <span>🥵 Caótico</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">2</span> Quais foram os principais obstáculos encontrados?
+                        <span class="badge-multiplo">Múltipla escolha</span>
+                    </div>
+                    <div class="opcoes-checkbox">
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q2" value="Erro de cálculo ou rubrica">
+                            <span>❌ Erro de cálculo ou rubrica</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q2" value="Atraso na entrega de informações">
+                            <span>⏳ Atraso na entrega de informações</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q2" value="Falha na integração com eSocial">
+                            <span>🌐 Falha na integração com eSocial</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q2" value="Falta de informações ou documentos">
+                            <span>📄 Falta de informações ou documentos</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q2" value="Outros" id="q2-outros-check" onchange="toggleCampoOutros('q2', this.checked)">
+                            <span>➕ Outros</span>
+                        </label>
+                    </div>
+                    <div id="q2-outros-campo" class="campo-outros" style="display: none;">
+                        <input type="text" id="q2-outros-texto" placeholder="Especifique...">
+                    </div>
+                </div>
+
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">3</span> Qual etapa do fechamento mais consumiu tempo ou gerou retrabalho?
+                        <span class="badge-multiplo">Múltipla escolha</span>
+                    </div>
+                    <div class="opcoes-checkbox">
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Importação de dados">
+                            <span>📥 Importação de dados</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Conferência de eventos">
+                            <span>🔍 Conferência de eventos</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Geração de encargos">
+                            <span>💰 Geração de encargos</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Fechamento do eSocial">
+                            <span>🌐 Fechamento do eSocial</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Revisão final / auditoria">
+                            <span>✅ Revisão final / auditoria</span>
+                        </label>
+                        <label class="opcao-checkbox">
+                            <input type="checkbox" name="q3" value="Outro" id="q3-outros-check" onchange="toggleCampoOutros('q3', this.checked)">
+                            <span>➕ Outro</span>
+                        </label>
+                    </div>
+                    <div id="q3-outros-campo" class="campo-outros" style="display: none;">
+                        <input type="text" id="q3-outros-texto" placeholder="Especifique...">
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">4</span> Você sentiu segurança e domínio sobre as rotinas do sistema durante o fechamento?
+                    </div>
+                    <div class="opcoes-radio">
+                        <label class="opcao-label">
+                            <input type="radio" name="q4" value="Totalmente" required>
+                            <span>💪 Totalmente</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q4" value="Parcialmente">
+                            <span>👍 Parcialmente</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q4" value="Pouco">
+                            <span>🤔 Pouco</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q4" value="Nenhum domínio">
+                            <span>😰 Nenhum domínio</span>
+                        </label>
+                    </div>
+                    <div class="reflexao-box">
+                        <label class="reflexao-label"> 🧠 Reflexão: O que poderia te deixar mais confiante no próximo fechamento?</label>
+                        <textarea name="q4_reflexao" rows="3" placeholder="Sua reflexão..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">5</span> A comunicação e o fluxo de informações entre os setores (DP, RH, Financeiro) foram eficientes?
+                    </div>
+                    <div class="opcoes-radio">
+                        <label class="opcao-label">
+                            <input type="radio" name="q5" value="Totalmente eficiente" required>
+                            <span>✅ Totalmente eficiente</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q5" value="Pode ser melhorado">
+                            <span>🟡 Pode ser melhorado</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q5" value="Faltou comunicação">
+                            <span>❌ Faltou comunicação</span>
+                        </label>
+                    </div>
+                    <div class="reflexao-box">
+                        <label class="reflexao-label"> 💡 Comentário sobre a comunicação entre setores (Opcional):</label>
+                        <textarea name="q5_comunicacao" rows="3" placeholder="Comentários..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">6</span> Como você avalia a performance do sistema de folha de pagamento neste mês?
+                    </div>
+                    <div class="opcoes-radio">
+                        <label class="opcao-label">
+                            <input type="radio" name="q6" value="Sim, sem falhas" required>
+                            <span>✅ Sim, sem falhas</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q6" value="Parcialmente – apresentou lentidão">
+                            <span>🐌 Parcialmente – apresentou lentidão</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q6" value="Não – houve falhas ou travamentos">
+                            <span>❌ Não – houve falhas ou travamentos</span>
+                        </label>
+                        <label class="opcao-label">
+                            <input type="radio" name="q6" value="Precisa de otimização ou treinamento adicional">
+                            <span>🎓 Precisa de otimização ou treinamento adicional</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">7</span> O que você destacaria como o maior aprendizado deste fechamento?
+                    </div>
+                    <div class="reflexao-box">
+                        <textarea name="q7_aprendizado" rows="4" placeholder="Compartilhe seu maior aprendizado..." required></textarea>
+                    </div>
+                </div>
+                
+                <div class="questao-box">
+                    <div class="questao-titulo">
+                        <span class="questao-numero">8</span> Se você pudesse mudar uma coisa para o próximo fechamento, o que seria?
+                    </div>
+                    <div class="reflexao-box">
+                        <textarea name="q8_melhoria" rows="4" placeholder="Sua sugestão de melhoria..." required></textarea>
+                    </div>
+                </div>
+                
+                <div class="action-buttons" style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-save">
+                        💾 Salvar Avaliação
+                    </button>
+                    <button type="button" class="btn btn-export" onclick="exportarAvaliacao()">
+                        📊 Exportar Resultados
+                    </button>
+                    <button type="button" class="btn btn-cancel" onclick="limparFormulario()">
+                        🔄 Limpar Formulário
+                    </button>
+                </div>
+            </form>
+
+            <div class="historico-avaliacoes" id="historicoAvaliacoes" style="margin-top: 40px;">
+                <div class="etapa-titulo">
+                    <span class="icone">📈</span> HISTÓRICO DE AVALIAÇÕES
+                </div>
+                <div id="listaAvaliacoes"></div>
+            </div>
+
+            <div class="footer">
+                <p>Documento gerado em conformidade com as normas técnicas</p>
+                <p>Sistema Folha - Versão 2025</p>
+                <p>EO Soluções & Criações</p>
+            </div>
+        </div>
+
+        <div id="compliance" class="tab-content">
+            <h2 class="section-title">📄 Compliance - Folha de Pagamento</h2>
+
+            <div class="card-indicators-wrapper">
+                <div class="card-indicators">
+                    <h3 class="section-subtitle">📊 Indicadores de Conformidade</h3>
+                    <div class="indicator-grid">
+                        <div class="indicator-card">
+                            <h4>Taxa de Conformidade Geral</h4>
+                            <p id="compliance-rate">95%</p>
+                        </div>
+                        <div class="indicator-card">
+                            <h4>Trilha de Auditoria</h4>
+                            <p id="audit-trail-status">Ativa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-policies">
+                    <h3 class="section-subtitle">📘 Políticas & Manuais com Versionamento</h3>
+                    <ul class="policies-list">
+                        <li>
+                            <strong>Política de Fechamento de Folha</strong>
+                            <span class="version-badge">Versão 1.3 | 2025</span>
+                        </li>
+                        <li>
+                            <strong>Manual de Cadastro e Parametrização</strong>
+                            <span class="version-badge">Versão 2.1 | 2025</span>
+                        </li>
+                        <li>
+                            <strong>Política de Conferência e Auditoria</strong>
+                            <span class="version-badge">Versão 1.2 | 2024</span>
+                        </li>
+                        <li>
+                            <strong>Manual de Rescisões</strong>
+                            <span class="version-badge">Versão 3.0 | 2025</span>
+                        </li>
+                        <li>
+                            <strong>Política de Envio eSocial</strong>
+                            <span class="version-badge">Versão 2.5 | 2025</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="separator">
+
+            <h3 class="section-subtitle">📥 Importação de Logs e Evidências</h3>
+            <div class="import-section">
+                <input type="file" id="file-import-compliance" accept=".csv, .xlsx, .txt, .pdf" class="file-input">
+                <button onclick="importComplianceData()" class="btn btn-export">
+                    <i class="fas fa-file-upload"></i> Importar Logs
+                </button>
+                <p class="import-note">Formatos aceitos: CSV, XLSX (Relatórios de Auditoria), TXT, PDF (Comprovantes). Use este campo para carregar logs de sistema e evidências de mitigação.</p>
+            </div>
+
+            <hr class="separator">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 class="section-subtitle" style="margin-bottom: 0; border: none; padding: 0;">🚨 Matriz de Riscos Operacionais e Conformidade</h3>
+                <button class="btn btn-add-risk" onclick="openComplianceModal('add')">
+                    <i class="fas fa-plus"></i> Adicionar Risco
+                </button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="compliance-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Risco de Falha</th>
+                            <th style="width: 10%; text-align: center;">Probabilidade</th>
+                            <th style="width: 10%; text-align: center;">Impacto</th>
+                            <th style="width: 30%;">Ação/Mitigação</th>
+                            <th style="width: 12%;">Evidência</th>
+                            <th style="width: 8%; text-align: center;">Status</th> 
+                            <th style="width: 5%; text-align: center;">Ações</th> 
+                        </tr>
+                    </thead>
+                    <tbody id="compliance-table-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="footer">
+                <p>Documento gerado em conformidade com as normas técnicas</p>
+                <p>Sistema Folha - Versão 2025</p>
+                <p>EO Soluções & Criações</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEditar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Adicionar Nova Atividade</h2>
+                <span class="close" onclick="fecharModal()">&times;</span>
+            </div>
+            <form id="formAdicionar">
+                <div class="form-group">
+                    <label for="inputAtividade">Atividade</label>
+                    <input type="text" id="inputAtividade" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputResponsavel">Responsável</label>
+                    <input type="text" id="inputResponsavel" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputPrazo">Prazo (Ex: 5º dia útil)</label>
+                    <input type="text" id="inputPrazo" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputDescricao">Descrição</label>
+                    <textarea id="inputDescricao" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputSistema">Sistema/Menu</label>
+                    <input type="text" id="inputSistema">
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-save">Salvar</button>
+                    <button type="button" class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="modalCompliance" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-compliance-titulo">Adicionar Novo Risco de Compliance</h2>
+                <span class="close" onclick="closeComplianceModal()">&times;</span>
+            </div>
+            <form id="formCompliance" onsubmit="saveComplianceData(event)">
+                <input type="hidden" id="compliance-index">
+                <div class="form-group">
+                    <label for="inputRisco">Risco de Falha</label>
+                    <input type="text" id="inputRisco" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputProbabilidade">Probabilidade</label>
+                        <select id="inputProbabilidade" required>
+                            <option value="low">Baixa</option>
+                            <option value="medium">Média</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="inputImpacto">Impacto</label>
+                        <select id="inputImpacto" required>
+                            <option value="low">Baixo</option>
+                            <option value="medium">Médio</option>
+                            <option value="high">Alto</option>
+                            <option value="critical">Crítico</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputStatus">Status (Prioridade)</label>
+                        <select id="inputStatus" required>
+                            <option value="ok">OK</option>
+                            <option value="attention">Atenção</option>
+                            <option value="critical">Crítico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEvidencia">Evidência (Relatório, Log)</label>
+                        <input type="text" id="inputEvidencia">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inputMitigacao">Ação/Mitigação</label>
+                    <textarea id="inputMitigacao" required></textarea>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-save">Salvar Risco</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeComplianceModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // Dados iniciais
+        const dadosIniciais = {
+            etapa1: [{
+                atividade: "📝 Coletar variáveis",
+                responsavel: "RH / DP",
+                prazo: "Até 25",
+                descricao: "Horas extras, faltas, atestados, comissões, admissões/demissões.",
+                sistema: "-"
+            }, {
+                atividade: "🌐 Envio de S-2200, S-2230, S-2299",
+                responsavel: "DP",
+                prazo: "Até 27",
+                descricao: "Conferir se eventos S-2200, S-2230 e S-2299 foram transmitidos ao eSocial",
+                sistema: "eSocial"
+            }, {
+                atividade: "🏥 Conferir benefícios",
+                responsavel: "RH / Benefícios",
+                prazo: "Até 28",
+                descricao: "VT, VR, Plano de Saúde, Previdência. Validar descontos conforme política interna",
+                sistema: "-"
+            }, {
+                atividade: "✅ Validar cadastro de cargos e salários",
+                responsavel: "RH",
+                prazo: "Até 28",
+                descricao: "Evitar erro de cálculo de base e incidências incorretas",
+                sistema: "-"
+            }],
+            etapa2: [{
+                atividade: "🔓 Abertura da folha",
+                responsavel: "DP",
+                prazo: "28",
+                descricao: "-",
+                sistema: "Folha → Manutenção → Abertura da Folha"
+            }, {
+                atividade: "📤 Importar movimentos",
+                responsavel: "DP",
+                prazo: "28",
+                descricao: "Variáveis e ponto. Validar log de importação e corrigir eventos duplicados",
+                sistema: "-"
+            }, {
+                atividade: "📝 Lançar eventos manuais",
+                responsavel: "DP",
+                prazo: "29",
+                descricao: "-",
+                sistema: "Folha → Movimentos → Manutenção de Movimento"
+            }, {
+                atividade: "🧮 Calcular folha",
+                responsavel: "DP",
+                prazo: "29",
+                descricao: "Corrigir mensagens de erro",
+                sistema: "Folha → Processamento → Cálculo da Folha"
+            }, {
+                atividade: "🔍 Conferir resultados",
+                responsavel: "RH / DP",
+                prazo: "29",
+                descricao: "Emitir relatórios: Analítico, Sintético, Resumo de Proventos e Descontos",
+                sistema: "Relatórios"
+            }, {
+                atividade: "📊 Comparar folha atual com anterior",
+                responsavel: "DP",
+                prazo: "30",
+                descricao: "Revisar variações de eventos e valores",
+                sistema: "Relatório: Comparativo de Folhas"
+            }],
+            etapa3: [{
+                atividade: "💸 Gerar encargos",
+                responsavel: "DP",
+                prazo: "30",
+                descricao: "INSS, FGTS, IRRF",
+                sistema: "Encargos → Cálculo de Encargos"
+            }, {
+                atividade: "✔️ Conferir bases e totais",
+                responsavel: "DP / Financeiro",
+                prazo: "30",
+                descricao: "Validar bases de incidência (INSS, FGTS, IRRF)",
+                sistema: "-"
+            }, {
+                atividade: "📄 Gerar SEFIP/GRFGTS Digital",
+                responsavel: "DP",
+                prazo: "Até 7",
+                descricao: "-",
+                sistema: "Encargos → GRFGTS (ou SEFIP Digital)"
+            }, {
+                atividade: "🌐 Transmitir eSocial",
+                responsavel: "DP",
+                prazo: "Até 15",
+                descricao: "Eventos de remuneração S-1200, S-1210 e fechamento S-1299",
+                sistema: "eSocial"
+            }, {
+                atividade: "📑 Gerar DCTFWeb",
+                responsavel: "DP / Fiscal",
+                prazo: "Até 15",
+                descricao: "Transmissão da declaração e emissão da DARF Previdenciária",
+                sistema: "eCAC"
+            }, {
+                atividade: "🏦 Conferir ECF (Reinf)",
+                responsavel: "Contábil / Fiscal",
+                prazo: "Até 15",
+                descricao: "R-2010, R-2020. Revisar retenções e serviços tomados/prestados",
+                sistema: "-"
+            }],
+            etapa4: [{
+                atividade: "📧 Emitir holerites e recibos digitais",
+                responsavel: "DP",
+                prazo: "Até 5º dia útil",
+                descricao: "Disponibilizar via Portal RH TOTVS ou PDF seguro",
+                sistema: "Portal RH TOTVS"
+            }, {
+                atividade: "💳 Efetuar pagamento de salários",
+                responsavel: "Financeiro",
+                prazo: "Até 5º dia útil",
+                descricao: "Transferência bancária (arquivo CNAB)",
+                sistema: "-"
+            }, {
+                atividade: "🏦 Efetuar recolhimento dos encargos",
+                responsavel: "Financeiro",
+                prazo: "Conforme prazos legais",
+                descricao: "FGTS até dia 7, INSS/IRRF até dia 20",
+                sistema: "-"
+            }, {
+                atividade: "🗂️ Arquivar relatórios e comprovantes",
+                responsavel: "DP / Contábil",
+                prazo: "Após fechamento",
+                descricao: "Guardar por 5 anos",
+                sistema: "-"
+            }, {
+                atividade: "💾 Executar backup Folha",
+                responsavel: "TI / DP",
+                prazo: "Após fechamento",
+                descricao: "-",
+                sistema: "Administração → Backup RM"
+            }, {
+                atividade: "🔗 Exportar integração contábil",
+                responsavel: "Contabilidade",
+                prazo: "Após fechamento",
+                descricao: "-",
+                sistema: "Integração RMs → Módulo Contábil / Prous"
+            }]
+        };
+        
+        // Dados de Compliance (com colunas ajustadas)
+        let complianceData = [{
+            risco: "Erro no cálculo de INSS",
+            probabilidade: "high",
+            impacto: "high",
+            mitigacao: "Revisão dupla, conferência com tabela oficial",
+            evidencia: "Planilhas e relatórios de validação",
+            status: "critical"
+        }, {
+            risco: "Divergência de ponto",
+            probabilidade: "medium",
+            impacto: "medium",
+            mitigacao: "Auditoria semanal de inconsistências",
+            evidencia: "Logs do sistema de ponto",
+            status: "attention"
+        }, {
+            risco: "Envio incorreto do eSocial",
+            probabilidade: "high",
+            impacto: "critical",
+            mitigacao: "Checklist obrigatório + validação automática",
+            evidencia: "Protocolo de envio S-1200, S-2299, etc.",
+            status: "critical"
+        }, {
+            risco: "Falha no cálculo de férias",
+            probabilidade: "low",
+            impacto: "high",
+            mitigacao: "Simulação e validação prévia",
+            evidencia: "Espelho de férias assinado",
+            status: "attention"
+        }, {
+            risco: "Lançamento incorreto de verbas",
+            probabilidade: "medium",
+            impacto: "medium",
+            mitigacao: "Parâmetros bloqueados e tabelas padronizadas",
+            evidencia: "Relatório de auditoria de proventos",
+            status: "ok"
+        }, {
+            risco: "Erro no cálculo de 13º salário",
+            probabilidade: "medium",
+            impacto: "high",
+            mitigacao: "Conferência por BI e histórico de médias",
+            evidencia: "Relatórios comparativos",
+            status: "attention"
+        }, {
+            risco: "Divergência entre folha e contabilidade",
+            probabilidade: "medium",
+            impacto: "high",
+            mitigacao: "Integração automática e conciliações mensais",
+            evidencia: "Razão contábil e relatório de integração",
+            status: "attention"
+        }, {
+            risco: "Erro no cálculo de rescisão",
+            probabilidade: "high",
+            impacto: "high",
+            mitigacao: "Simulação prévia + validador interno",
+            evidencia: "Termo rescisório conferido",
+            status: "critical"
+        }, {
+            risco: "Atraso no pagamento da folha",
+            probabilidade: "low",
+            impacto: "critical",
+            mitigacao: "Agenda mensal automatizada",
+            evidencia: "Logs bancários",
+            status: "attention"
+        }, {
+            risco: "Parâmetros errados no sistema",
+            probabilidade: "low",
+            impacto: "high",
+            mitigacao: "Política de acesso e versionamento",
+            evidencia: "Histórico de alterações",
+            status: "ok"
+        }, {
+            risco: "Falha na atualização da tabela de IRRF",
+            probabilidade: "low",
+            impacto: "high",
+            mitigacao: "Checklist de atualização anual",
+            evidencia: "Comprovantes de versão",
+            status: "ok"
+        }, {
+            risco: "Erro na apuração de banco de horas",
+            probabilidade: "medium",
+            impacto: "medium",
+            mitigacao: "Auditoria automática por BI",
+            evidencia: "Relatório mensal",
+            status: "attention"
+        }, {
+            risco: "Falha no desconto de benefícios",
+            probabilidade: "low",
+            impacto: "low",
+            mitigacao: "Integração automática com fornecedores",
+            evidencia: "Relatório de conferência",
+            status: "ok"
+        }, {
+            risco: "Divergência de dependentes/IRRF",
+            probabilidade: "medium",
+            impacto: "medium",
+            mitigacao: "Validação mensal no eSocial",
+            evidencia: "Consulta RFB",
+            status: "attention"
+        }, {
+            risco: "Ausência de conferência pré-fechamento",
+            probabilidade: "high",
+            impacto: "high",
+            mitigacao: "Checklist obrigatório",
+            evidencia: "Prova de auditoria",
+            status: "critical"
+        }, {
+            risco: "Falha na geração de encargos",
+            probabilidade: "medium",
+            impacto: "critical",
+            mitigacao: "Roteiro padrão com validações",
+            evidencia: "Guias geradas e logs",
+            status: "critical"
+        }, {
+            risco: "Erro no cálculo de médias de férias",
+            probabilidade: "medium",
+            impacto: "high",
+            mitigacao: "Validação automática via BI",
+            evidencia: "Relatório de médias",
+            status: "attention"
+        }, {
+            risco: "Falta de envio de afastamentos",
+            probabilidade: "low",
+            impacto: "high",
+            mitigacao: "Integração com SESMT",
+            evidencia: "Protocolo S-2230",
+            status: "ok"
+        }, {
+            risco: "Falha em provisões contábeis",
+            probabilidade: "low",
+            impacto: "high",
+            mitigacao: "BI com visão mensal consolidada",
+            evidencia: "Relatório de provisões",
+            status: "ok"
+        }, {
+            risco: "Erro no cadastro de funcionários",
+            probabilidade: "medium",
+            impacto: "medium",
+            mitigacao: "Política de cadastro + logs",
+            evidencia: "Histórico de inclusões",
+            status: "attention"
+        }];
+
+        // Mapeamentos para exibição dos badges
+        const complianceBadgeMap = {
+            probabilidade: {
+                low: { text: "Baixa", class: "low" },
+                medium: { text: "Média", class: "medium" },
+                high: { text: "Alta", class: "high" }
+            },
+            impacto: {
+                low: { text: "Baixo", class: "low" },
+                medium: { text: "Médio", class: "medium" },
+                high: { text: "Alto", class: "high" },
+                critical: { text: "Crítico", class: "high" }
+            },
+            status: {
+                ok: { text: "OK", class: "ok" },
+                attention: { text: "Atenção", class: "attention" },
+                critical: { text: "Crítico", class: "critical" }
+            }
+        };
+
+
+        let dadosTabelas = {};
+        let etapaAtual = '';
+        let linhaEditando = null;
+        let tarefasChecklist = [];
+        let avaliacoes = [];
+        
+        let complianceEditIndex = null; // Índice para edição na tabela de Compliance
+
+        // =================================================
+        // == Funções de Persistência e Inicialização     ==
+        // =================================================
+        function salvarDados() {
+            localStorage.setItem('dadosTabelas', JSON.stringify(dadosTabelas));
+        }
+        
+        function salvarComplianceData() {
+            localStorage.setItem('complianceData', JSON.stringify(complianceData));
+        }
+
+        function carregarDados() {
+            try {
+                const dados = localStorage.getItem('dadosTabelas');
+                return dados ? JSON.parse(dados) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        function carregarComplianceData() {
+            try {
+                const dados = localStorage.getItem('complianceData');
+                const dadosCarregados = dados ? JSON.parse(dados) : null;
+                if (dadosCarregados && dadosCarregados.length > 0) {
+                    // Mapeia para garantir que dados antigos com a coluna 'adesao' sejam carregados corretamente na nova estrutura
+                    complianceData = dadosCarregados.map(item => {
+                        const { adesao, ...rest } = item; 
+                        return rest;
+                    });
+                }
+            } catch (e) {
+                console.log('Nenhum dado de compliance salvo anteriormente');
+            }
+        }
+
+        function inicializarApp() {
+            const dadosSalvos = carregarDados();
+            if (dadosSalvos) {
+                dadosTabelas = dadosSalvos;
+            } else {
+                dadosTabelas = { ...dadosIniciais };
+            }
+            
+            carregarComplianceData();
+
+            renderizarTabela('etapa1');
+            renderizarTabela('etapa2');
+            renderizarTabela('etapa3');
+            renderizarTabela('etapa4');
+            renderComplianceTable(); // Renderiza a tabela de Compliance
+            
+            inicializarChecklist();
+            carregarAvaliacoes();
+            updateComplianceIndicators();
+        }
+
+        // =================================================
+        // == Funções da Aba COMPLIANCE                   ==
+        // =================================================
+        
+        function renderComplianceTable() {
+            const tbody = document.getElementById('compliance-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            complianceData.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                
+                const probabilidadeBadge = complianceBadgeMap.probabilidade[item.probabilidade];
+                const probabilidadeHtml = `<span class="status-badge ${probabilidadeBadge.class}">${probabilidadeBadge.text}</span>`;
+                
+                const impactoBadge = complianceBadgeMap.impacto[item.impacto];
+                const impactoHtml = `<span class="status-badge ${impactoBadge.class}">${impactoBadge.text}</span>`;
+
+                const statusBadge = complianceBadgeMap.status[item.status];
+                const statusHtml = `<span class="status-badge ${statusBadge.class}">${statusBadge.text}</span>`;
+                
+                tr.innerHTML = `
+                    <td>${item.risco}</td>
+                    <td>${probabilidadeHtml}</td>
+                    <td>${impactoHtml}</td>
+                    <td>${item.mitigacao}</td>
+                    <td class="sistema">${item.evidencia}</td>
+                    <td>${statusHtml}</td>
+                    <td>
+                        <div class="action-icons">
+                            <button class="icon-btn icon-edit" onclick="openComplianceModal('edit', ${index})" title="Editar">✏️</button>
+                            <button class="icon-btn icon-delete" onclick="deleteComplianceRow(${index})" title="Excluir">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            salvarComplianceData();
+        }
+
+        function openComplianceModal(mode, index = null) {
+            const modal = document.getElementById('modalCompliance');
+            const titulo = document.getElementById('modal-compliance-titulo');
+            const form = document.getElementById('formCompliance');
+            
+            form.reset();
+            complianceEditIndex = index;
+            
+            if (mode === 'add') {
+                titulo.textContent = 'Adicionar Novo Risco de Compliance';
+            } else if (mode === 'edit' && index !== null) {
+                titulo.textContent = 'Editar Risco de Compliance';
+                const item = complianceData[index];
+                
+                document.getElementById('inputRisco').value = item.risco;
+                document.getElementById('inputProbabilidade').value = item.probabilidade;
+                document.getElementById('inputImpacto').value = item.impacto;
+                document.getElementById('inputStatus').value = item.status;
+                document.getElementById('inputMitigacao').value = item.mitigacao;
+                document.getElementById('inputEvidencia').value = item.evidencia;
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeComplianceModal() {
+            document.getElementById('modalCompliance').style.display = 'none';
+        }
+        
+        function saveComplianceData(event) {
+            event.preventDefault();
+            
+            const novoItem = {
+                risco: document.getElementById('inputRisco').value,
+                probabilidade: document.getElementById('inputProbabilidade').value,
+                impacto: document.getElementById('inputImpacto').value,
+                status: document.getElementById('inputStatus').value,
+                mitigacao: document.getElementById('inputMitigacao').value,
+                evidencia: document.getElementById('inputEvidencia').value
+            };
+            
+            if (complianceEditIndex !== null) {
+                // Edição
+                complianceData[complianceEditIndex] = novoItem;
+                alert('✅ Risco de Compliance editado com sucesso!');
+            } else {
+                // Adição
+                complianceData.push(novoItem);
+                alert('✅ Novo Risco de Compliance adicionado com sucesso!');
+            }
+            
+            renderComplianceTable();
+            closeComplianceModal();
+        }
+        
+        function deleteComplianceRow(index) {
+            if (confirm(`Tem certeza que deseja excluir o Risco: "${complianceData[index].risco}"?`)) {
+                complianceData.splice(index, 1);
+                renderComplianceTable();
+                alert('🗑️ Risco excluído com sucesso!');
+            }
+        }
+        
+        function importComplianceData() {
+            const fileInput = document.getElementById('file-import-compliance');
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                alert(`Arquivo "${fileName}" pronto para ser processado. (Lógica de importação de logs/evidências a ser implementada)`);
+            } else {
+                alert('Por favor, selecione um arquivo para importar.');
+            }
+        }
+
+        function updateComplianceIndicators(rate = '95%', auditStatus = 'Ativa') {
+            // Esta função pode ser expandida para calcular a taxa de conformidade com base na complianceData.
+            // Por enquanto, usa valores fixos ou passados.
+            const criticalRisks = complianceData.filter(item => item.status === 'critical').length;
+            const totalRisks = complianceData.length;
+            let calculatedRate = 100;
+            let calculatedAuditStatus = 'Ativa';
+            
+            if (totalRisks > 0) {
+                // Exemplo de cálculo: penaliza riscos críticos
+                calculatedRate = Math.max(0, 100 - (criticalRisks * 5)); // Penaliza 5% por risco crítico
+                calculatedAuditStatus = criticalRisks > 0 ? 'Requer Ação' : 'Ativa';
+                
+                calculatedRate = calculatedRate.toFixed(0) + '%';
+            }
+            
+            const complianceRate = document.getElementById('compliance-rate');
+            const auditTrailStatus = document.getElementById('audit-trail-status');
+            
+            if (complianceRate) complianceRate.textContent = calculatedRate;
+            if (auditTrailStatus) auditTrailStatus.textContent = calculatedAuditStatus;
+        }
+
+
+        // =================================================
+        // == Funções da Aba DOCUMENTO (CRUD Tabelas)     ==
+        // =================================================
+        function renderizarTabela(etapa) {
+            const tbody = document.querySelector(`#tabela-${etapa} tbody`);
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (!dadosTabelas[etapa]) {
+                dadosTabelas[etapa] = [];
+            }
+
+            dadosTabelas[etapa].forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                <td>${item.atividade}</td>
+                <td class="responsavel">${item.responsavel}</td>
+                <td><span class="prazo">${item.prazo}</span></td>
+                <td>${item.descricao}</td>
+                <td class="sistema">${item.sistema}</td>
+                <td>
+                    <div class="action-icons">
+                        <button class="icon-btn icon-edit" onclick="editarLinha('${etapa}', ${index})" title="Editar">✏️</button>
+                        <button class="icon-btn icon-delete" onclick="excluirLinha('${etapa}', ${index})" title="Excluir">🗑️</button>
+                    </div>
+                </td>
+            `;
+                tbody.appendChild(tr);
+            });
+            salvarDados();
+        }
+
+        function abrirModalAdicionar(etapa) {
+            etapaAtual = etapa;
+            linhaEditando = null;
+            document.getElementById('modal-titulo').textContent = 'Adicionar Nova Atividade';
+            document.getElementById('inputAtividade').value = '';
+            document.getElementById('inputResponsavel').value = '';
+            document.getElementById('inputPrazo').value = '';
+            document.getElementById('inputDescricao').value = '';
+            document.getElementById('inputSistema').value = '';
+            document.getElementById('modalEditar').style.display = 'block';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalEditar').style.display = 'none';
+        }
+
+        function editarLinha(etapa, index) {
+            etapaAtual = etapa;
+            linhaEditando = index;
+            const item = dadosTabelas[etapa][index];
+            document.getElementById('modal-titulo').textContent = 'Editar Atividade';
+            document.getElementById('inputAtividade').value = item.atividade;
+            document.getElementById('inputResponsavel').value = item.responsavel;
+            document.getElementById('inputPrazo').value = item.prazo;
+            document.getElementById('inputDescricao').value = item.descricao;
+            document.getElementById('inputSistema').value = item.sistema;
+            document.getElementById('modalEditar').style.display = 'block';
+        }
+
+        function excluirLinha(etapa, index) {
+            if (confirm(`Tem certeza que deseja excluir a atividade "${dadosTabelas[etapa][index].atividade}" da Etapa ${etapa.replace('etapa', '')}?`)) {
+                dadosTabelas[etapa].splice(index, 1);
+                renderizarTabela(etapa);
+                sincronizarChecklist();
+            }
+        }
+
+        document.getElementById('formAdicionar').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const novoItem = {
+                atividade: document.getElementById('inputAtividade').value,
+                responsavel: document.getElementById('inputResponsavel').value,
+                prazo: document.getElementById('inputPrazo').value,
+                descricao: document.getElementById('inputDescricao').value,
+                sistema: document.getElementById('inputSistema').value
+            };
+            if (linhaEditando !== null) {
+                dadosTabelas[etapaAtual][linhaEditando] = novoItem;
+            } else {
+                dadosTabelas[etapaAtual].push(novoItem);
+            }
+            renderizarTabela(etapaAtual);
+            sincronizarChecklist();
+            fecharModal();
+        });
+
+        window.onclick = function(event) {
+            const modalEditar = document.getElementById('modalEditar');
+            const modalCompliance = document.getElementById('modalCompliance');
+            if (event.target == modalEditar) {
+                fecharModal();
+            } else if (event.target == modalCompliance) {
+                closeComplianceModal();
+            }
+        }
+        
+        function exportarPDF() {
+            alert('Funcionalidade de exportação para PDF.\nUse a função de impressão do navegador (Ctrl+P) e selecione "Salvar como PDF".');
+            window.print();
+        }
+
+        // =================================================
+        // == Funções de Controle de Abas                 ==
+        // =================================================
+        function abrirAba(event, nomeAba) {
+            const abas = document.querySelectorAll('.tab-content');
+            abas.forEach(aba => aba.classList.remove('active'));
+            const botoes = document.querySelectorAll('.tab-button');
+            botoes.forEach(botao => botao.classList.remove('active'));
+
+            document.getElementById(nomeAba).classList.add('active');
+            event.target.classList.add('active');
+
+            if (nomeAba === 'checklist') {
+                sincronizarChecklist();
+                atualizarEstatisticas();
+            } else if (nomeAba === 'compliance') {
+                updateComplianceIndicators();
+                renderComplianceTable();
+            }
+        }
+
+        // =================================================
+        // == Funções da Aba CHECKLIST                    ==
+        // =================================================
+        
+        function inicializarChecklist() {
+            sincronizarChecklist();
+        }
+
+        function sincronizarChecklist() {
+            const tarefasSalvas = localStorage.getItem('tarefasChecklist');
+            if (tarefasSalvas) {
+                tarefasChecklist = JSON.parse(tarefasSalvas);
+            } else {
+                tarefasChecklist = [];
+            }
+
+            let id = 0;
+            const etapasNomes = {
+                'etapa1': '1: PRÉ-FOLHA',
+                'etapa2': '2: PROCESSAMENTO',
+                'etapa3': '3: ENCARGOS',
+                'etapa4': '4: PÓS-FOLHA'
+            };
+
+            const novasTarefas = [];
+            for (const [chave, dados] of Object.entries(dadosTabelas)) {
+                dados.forEach(item => {
+                    const tarefaExistente = tarefasChecklist.find(t => t.atividade === item.atividade && t.etapa === etapasNomes[chave]);
+                    novasTarefas.push(tarefaExistente || {
+                        id: id++,
+                        etapa: etapasNomes[chave],
+                        atividade: item.atividade,
+                        responsavel: item.responsavel,
+                        prazo: item.prazo.replace('Até ', '').replace('º dia útil', '').replace('Conforme prazos legais', 'Variável').replace('Após fechamento', 'Após'),
+                        concluido: false,
+                        dataConclusao: null
+                    });
+                });
+            }
+
+            tarefasChecklist = novasTarefas;
+            localStorage.setItem('tarefasChecklist', JSON.stringify(tarefasChecklist));
+            renderizarChecklist();
+            atualizarEstatisticas();
+        }
+
+        function renderizarChecklist() {
+            const container = document.getElementById('checklistContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const etapasUnicas = [...new Set(tarefasChecklist.map(t => t.etapa))];
+            etapasUnicas.forEach(etapa => {
+                const tarefasEtapa = tarefasChecklist.filter(t => t.etapa === etapa);
+                const etapaDiv = document.createElement('div');
+                etapaDiv.className = 'checklist-etapa';
+
+                const header = document.createElement('div');
+                header.className = 'checklist-header';
+                header.textContent = etapa;
+                etapaDiv.appendChild(header);
+
+                const itemsDiv = document.createElement('div');
+                itemsDiv.className = 'checklist-items';
+                tarefasEtapa.forEach(tarefa => {
+                    itemsDiv.appendChild(criarItemChecklist(tarefa));
+                });
+                etapaDiv.appendChild(itemsDiv);
+                container.appendChild(etapaDiv);
+            });
+        }
+
+        function criarItemChecklist(tarefa) {
+            const item = document.createElement('div');
+            item.className = 'checklist-item';
+            if (tarefa.concluido) {
+                const diasAtraso = calcularDiasAtraso(tarefa.prazo, tarefa.dataConclusao);
+                if (diasAtraso > 2) {
+                    item.classList.add('delayed');
+                } else if (diasAtraso > 0) {
+                    item.classList.add('warning');
+                } else {
+                    item.classList.add('completed');
+                }
+            }
+
+            const checkboxWrapper = document.createElement('div');
+            checkboxWrapper.className = 'checkbox-wrapper';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = tarefa.concluido;
+            checkbox.onchange = () => atualizarTarefa(tarefa.id, checkbox.checked);
+            checkboxWrapper.appendChild(checkbox);
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'item-name';
+            nameDiv.innerHTML = `${tarefa.atividade} <br><span class="item-resp">${tarefa.responsavel}</span>`;
+
+            const prazoDiv = document.createElement('div');
+            prazoDiv.className = 'prazo-info';
+            prazoDiv.textContent = `Prazo: ${tarefa.prazo}`;
+
+            const dataInput = document.createElement('input');
+            dataInput.type = 'date';
+            dataInput.className = 'data-input';
+            dataInput.value = tarefa.dataConclusao || '';
+            dataInput.disabled = !tarefa.concluido;
+            dataInput.onchange = () => atualizarData(tarefa.id, dataInput.value);
+
+            const diasDiv = document.createElement('div');
+            diasDiv.className = 'dias-column';
+
+            if (tarefa.concluido && tarefa.dataConclusao) {
+                const diasAtraso = calcularDiasAtraso(tarefa.prazo, tarefa.dataConclusao);
+                if (diasAtraso > 2) {
+                    diasDiv.classList.add('dias-red');
+                    diasDiv.textContent = `+${diasAtraso} dias`;
+                } else if (diasAtraso > 0) {
+                    diasDiv.classList.add('dias-yellow');
+                    diasDiv.textContent = `+${diasAtraso} dias`;
+                } else {
+                    diasDiv.classList.add('dias-green');
+                    diasDiv.textContent = 'No prazo';
+                }
+            } else {
+                diasDiv.classList.add('dias-red');
+                diasDiv.textContent = 'Pendente';
+            }
+
+            item.appendChild(checkboxWrapper);
+            item.appendChild(nameDiv);
+            item.appendChild(prazoDiv);
+            item.appendChild(dataInput);
+            item.appendChild(diasDiv);
+
+            return item;
+        }
+
+        function atualizarTarefa(id, concluido) {
+            const tarefa = tarefasChecklist.find(t => t.id === id);
+            tarefa.concluido = concluido;
+            if (concluido && !tarefa.dataConclusao) {
+                tarefa.dataConclusao = new Date().toISOString().split('T')[0];
+            } else if (!concluido) {
+                tarefa.dataConclusao = null;
+            }
+            localStorage.setItem('tarefasChecklist', JSON.stringify(tarefasChecklist));
+            renderizarChecklist();
+            atualizarEstatisticas();
+        }
+
+        function atualizarData(id, data) {
+            const tarefa = tarefasChecklist.find(t => t.id === id);
+            tarefa.dataConclusao = data;
+            localStorage.setItem('tarefasChecklist', JSON.stringify(tarefasChecklist));
+            renderizarChecklist();
+            atualizarEstatisticas();
+        }
+
+        function calcularDiasAtraso(prazo, dataConclusao) {
+            if (!dataConclusao) return 0;
+            
+            // Lógica Simplificada: Compara o dia do prazo com o dia da conclusão
+            const prazoDiaMatch = prazo.match(/\d+/);
+            const prazoDia = prazoDiaMatch ? parseInt(prazoDiaMatch[0]) : null;
+
+            if (prazo === 'Variável' || prazo === 'Após' || prazoDia === null) return 0;
+
+            const [ano, mes, dia] = dataConclusao.split('-');
+            const diaConclusao = parseInt(dia);
+            
+            return Math.max(0, diaConclusao - prazoDia);
+        }
+
+        function atualizarEstatisticas() {
+            const total = tarefasChecklist.length;
+            const concluidas = tarefasChecklist.filter(t => t.concluido).length;
+            const pendentes = total - concluidas;
+            let atrasadas = 0;
+
+            tarefasChecklist.forEach(t => {
+                if (t.concluido && t.dataConclusao) {
+                    const diasAtraso = calcularDiasAtraso(t.prazo, t.dataConclusao);
+                    if (diasAtraso > 2) atrasadas++;
+                }
+            });
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = concluidas;
+            document.getElementById('stat-pending').textContent = pendentes;
+            document.getElementById('stat-overdue').textContent = atrasadas;
+        }
+
+        // =================================================
+        // == Funções da Aba AVALIAÇÃO                    ==
+        // =================================================
+        
+        function toggleCampoOutros(qId, isChecked) {
+            const campo = document.getElementById(`${qId}-outros-campo`);
+            if (campo) {
+                campo.style.display = isChecked ? 'block' : 'none';
+                document.getElementById(`${qId}-outros-texto`).required = isChecked;
+            }
+        }
+
+        function salvarAvaliacao(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const avaliacao = {
+                data: new Date().toLocaleDateString('pt-BR'),
+                q1: formData.get('q1'),
+                q2: [],
+                q2_outros: document.getElementById('q2-outros-check').checked ? document.getElementById('q2-outros-texto').value : '',
+                q3: [],
+                q3_outros: document.getElementById('q3-outros-check').checked ? document.getElementById('q3-outros-texto').value : '',
+                q4: formData.get('q4'),
+                q4_reflexao: formData.get('q4_reflexao'),
+                q5: formData.get('q5'),
+                q5_comunicacao: formData.get('q5_comunicacao'),
+                q6: formData.get('q6'),
+                q7_aprendizado: formData.get('q7_aprendizado'),
+                q8_melhoria: formData.get('q8_melhoria'),
+            };
+
+            form.querySelectorAll('input[name="q2"]:checked').forEach(check => {
+                if (check.value !== 'Outros') {
+                    avaliacao.q2.push(check.value);
+                }
+            });
+
+            form.querySelectorAll('input[name="q3"]:checked').forEach(check => {
+                if (check.value !== 'Outro') {
+                    avaliacao.q3.push(check.value);
+                }
+            });
+
+            avaliacoes.unshift(avaliacao);
+            salvarAvaliacoes();
+            renderizarHistorico();
+            form.reset();
+            document.getElementById('q2-outros-campo').style.display = 'none';
+            document.getElementById('q3-outros-campo').style.display = 'none';
+            alert('✅ Avaliação salva com sucesso!');
+            document.getElementById('historicoAvaliacoes').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function salvarAvaliacoes() {
+            localStorage.setItem('avaliacoes', JSON.stringify(avaliacoes));
+        }
+
+        function carregarAvaliacoes() {
+            try {
+                const dados = localStorage.getItem('avaliacoes');
+                if (dados) {
+                    avaliacoes = JSON.parse(dados);
+                    renderizarHistorico();
+                }
+            } catch (e) {
+                console.log('Nenhuma avaliação salva anteriormente');
+            }
+        }
+
+        function renderizarHistorico() {
+            const lista = document.getElementById('listaAvaliacoes');
+            if (!lista) return;
+
+            if (avaliacoes.length === 0) {
+                lista.innerHTML = '<div class="observacao">Nenhuma avaliação registrada ainda.</div>';
+                return;
+            }
+
+            lista.innerHTML = '';
+            avaliacoes.forEach((avaliacao, index) => {
+                const card = document.createElement('div');
+                card.className = 'avaliacao-card';
+                const notaClass = {
+                    'Excelente': 'nota-excelente',
+                    'Bom': 'nota-bom',
+                    'Regular': 'nota-regular',
+                    'Ruim': 'nota-ruim',
+                    'Caótico': 'nota-caotico'
+                }[avaliacao.q1] || 'nota-regular';
+
+                // Prepara o texto de Obstáculos e Retrabalho, incluindo a especificação 'Outros'
+                const obstaculosText = [...avaliacao.q2, avaliacao.q2_outros].filter(x => x).join('; ') || 'Nenhum';
+                const retrabalhoText = [...avaliacao.q3, avaliacao.q3_outros].filter(x => x).join('; ') || 'Nenhum';
+
+                card.innerHTML = `
+                    <div class="avaliacao-header">
+                        <div class="avaliacao-data">📅 ${avaliacao.data}</div>
+                        <div class="avaliacao-nota ${notaClass}">${avaliacao.q1}</div>
+                        <button class="btn-delete-avaliacao" onclick="excluirAvaliacao(${index})" title="Excluir Avaliação">
+                            <i class="fas fa-times"></i> Excluir
+                        </button>
+                    </div>
+                    <div class="avaliacao-item"><strong>1. Avaliação Geral:</strong> <p>${avaliacao.q1}</p></div>
+                    <div class="avaliacao-item"><strong>2. Obstáculos:</strong> <p>${obstaculosText}</p></div>
+                    <div class="avaliacao-item"><strong>3. Maior Retrabalho:</strong> <p>${retrabalhoText}</p></div>
+                    <div class="avaliacao-item"><strong>4. Segurança no Sistema:</strong> <p>${avaliacao.q4}</p></div>
+                    <div class="avaliacao-item"><strong>🧠 Reflexão (Q4):</strong> <p>${avaliacao.q4_reflexao || 'Não informado'}</p></div>
+                    <div class="avaliacao-item"><strong>5. Comunicação:</strong> <p>${avaliacao.q5} - ${avaliacao.q5_comunicacao || 'Sem comentários'}</p></div>
+                    <div class="avaliacao-item"><strong>6. Performance do Sistema:</strong> <p>${avaliacao.q6}</p></div>
+                    <div class="avaliacao-item"><strong>7. Maior Aprendizado:</strong> <p>${avaliacao.q7_aprendizado}</p></div>
+                    <div class="avaliacao-item"><strong>8. Sugestão de Melhoria:</strong> <p>${avaliacao.q8_melhoria}</p></div>
+                `;
+                lista.appendChild(card);
+            });
+        }
+
+        function excluirAvaliacao(index) {
+            if (confirm('Tem certeza que deseja excluir esta avaliação?')) {
+                avaliacoes.splice(index, 1);
+                salvarAvaliacoes();
+                renderizarHistorico();
+            }
+        }
+
+        function exportarAvaliacao() {
+            if (avaliacoes.length === 0) {
+                alert('Nenhuma avaliação para exportar.');
+                return;
+            }
+
+            let texto = `RELATÓRIO DE AVALIAÇÕES DE FECHAMENTO DE FOLHA\n\n`;
+
+            avaliacoes.forEach((avaliacao, index) => {
+                const obstaculos = avaliacao.q2.join(', ');
+                const obstaculosOutros = avaliacao.q2_outros ? ` (Outros: ${avaliacao.q2_outros})` : '';
+                
+                const retrabalho = avaliacao.q3.join(', ');
+                const retrabalhoOutros = avaliacao.q3_outros ? ` (Outro: ${avaliacao.q3_outros})` : '';
+
+                texto += `=${'='.repeat(60)}=\n`;
+                texto += `AVALIAÇÃO Nº ${avaliacoes.length - index} - Data: ${avaliacao.data}\n`;
+                texto += `=${'='.repeat(60)}=\n\n`;
+
+                texto += `1. Avaliação Geral: ${avaliacao.q1}\n\n`;
+                texto += `2. Obstáculos: ${obstaculos}${obstaculosOutros}\n`;
+                
+                texto += `3. Maior Retrabalho: ${retrabalho}${retrabalhoOutros}\n\n`;
+
+                texto += `4. Segurança no Sistema: ${avaliacao.q4}\n`;
+                if (avaliacao.q4_reflexao) {
+                    texto += `Reflexão: ${avaliacao.q4_reflexao}\n`;
+                }
+                texto += '\n';
+
+                texto += `5. Comunicação entre setores: ${avaliacao.q5}\n`;
+                if (avaliacao.q5_comunicacao) {
+                    texto += `Comentário: ${avaliacao.q5_comunicacao}\n`;
+                }
+                texto += '\n';
+
+                texto += `6. Sistema de folha: ${avaliacao.q6}\n\n`;
+                texto += `7. Maior aprendizado: ${avaliacao.q7_aprendizado}\n\n`;
+                texto += `8. Sugestão de melhoria: ${avaliacao.q8_melhoria}\n\n`;
+                texto += '='.repeat(60) + '\n\n';
+            });
+
+            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `avaliacoes_folha_${new Date().toISOString().split('T')[0]}.txt`;
+            link.click();
+
+            alert('✅ Relatório exportado com sucesso!');
+        }
+
+        function limparFormulario() {
+            if (confirm('Tem certeza que deseja limpar o formulário?')) {
+                document.getElementById('formAvaliacao').reset();
+                document.getElementById('q2-outros-campo').style.display = 'none';
+                document.getElementById('q3-outros-campo').style.display = 'none';
+                document.getElementById('q2-outros-texto').required = false;
+                document.getElementById('q3-outros-texto').required = false;
+            }
+        }
+
+
+        // Chama a inicialização no carregamento da página
+        document.addEventListener('DOMContentLoaded', inicializarApp);
+    </script>
+</body>
+</html>
